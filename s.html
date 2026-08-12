@@ -1,0 +1,3761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StreetBites PH</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#fffaf5;
+    color:#29201b;
+}
+
+button,input,select,textarea{
+    font:inherit;
+}
+
+button{
+    cursor:pointer;
+    border:none;
+}
+
+.hidden{
+    display:none!important;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+header{
+    height:70px;
+    background:#fff;
+    border-bottom:1px solid #eadfd6;
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+
+.nav{
+    max-width:1200px;
+    height:100%;
+    margin:auto;
+    padding:0 20px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.logo{
+    font-size:24px;
+    font-weight:900;
+    color:#e95720;
+}
+
+.logo span{
+    color:#29201b;
+}
+
+.nav-links{
+    display:flex;
+    gap:25px;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:#29201b;
+    font-weight:bold;
+}
+
+.actions{
+    display:flex;
+    gap:8px;
+}
+
+.btn{
+    padding:11px 17px;
+    border-radius:12px;
+    font-weight:bold;
+    transition:.25s;
+}
+
+.btn:hover{
+    transform:translateY(-2px);
+}
+
+.orange{
+    background:#e95720;
+    color:white;
+}
+
+.dark{
+    background:#29201b;
+    color:white;
+}
+
+.light{
+    background:#fff0e5;
+    color:#e95720;
+}
+
+.danger{
+    background:#ffe3e3;
+    color:#c73535;
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero{
+    max-width:1200px;
+    margin:30px auto;
+    padding:0 20px;
+}
+
+.hero-box{
+    min-height:450px;
+    border-radius:30px;
+    background:
+    linear-gradient(90deg,rgba(0,0,0,.85),rgba(0,0,0,.2)),
+    url("https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1600&q=85")
+    center/cover;
+    display:flex;
+    align-items:center;
+}
+
+.hero-content{
+    max-width:650px;
+    padding:55px;
+    color:white;
+}
+
+.hero-content h1{
+    font-size:70px;
+    line-height:.95;
+    margin:18px 0;
+}
+
+.hero-content p{
+    font-size:18px;
+    line-height:1.6;
+    margin-bottom:25px;
+}
+
+.pill{
+    display:inline-block;
+    background:#ffb703;
+    color:#241805;
+    padding:8px 13px;
+    border-radius:20px;
+    font-size:12px;
+    font-weight:bold;
+}
+
+/* =========================
+   PRODUCTS
+========================= */
+
+.section{
+    max-width:1200px;
+    margin:auto;
+    padding:45px 20px;
+}
+
+.section-title{
+    margin-bottom:25px;
+}
+
+.section-title h2{
+    font-size:32px;
+}
+
+.muted{
+    color:#777;
+}
+
+.toolbar{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-bottom:20px;
+}
+
+.search{
+    flex:1;
+    min-width:220px;
+    padding:14px;
+    border:1px solid #eadfd6;
+    border-radius:12px;
+    outline:none;
+}
+
+.categories{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+}
+
+.category{
+    padding:10px 15px;
+    border:1px solid #eadfd6;
+    border-radius:20px;
+    background:white;
+}
+
+.category.active,
+.category:hover{
+    background:#e95720;
+    color:white;
+}
+
+.product-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+}
+
+.product-card{
+    background:white;
+    border:1px solid #eadfd6;
+    border-radius:20px;
+    overflow:hidden;
+    transition:.3s;
+}
+
+.product-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 15px 35px rgba(0,0,0,.08);
+}
+
+.product-image{
+    height:210px;
+    position:relative;
+}
+
+.product-image img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.status{
+    position:absolute;
+    top:12px;
+    right:12px;
+    background:white;
+    padding:7px 10px;
+    border-radius:20px;
+    font-size:11px;
+    font-weight:bold;
+}
+
+.available{
+    color:#25834c;
+}
+
+.unavailable{
+    color:#c73535;
+}
+
+.product-info{
+    padding:17px;
+}
+
+.product-info h3{
+    font-size:19px;
+}
+
+.description{
+    color:#777;
+    font-size:13px;
+    line-height:1.5;
+    margin:8px 0;
+    min-height:40px;
+}
+
+.price-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-top:15px;
+}
+
+.price{
+    color:#e95720;
+    font-size:20px;
+    font-weight:900;
+}
+
+.add-btn{
+    width:40px;
+    height:40px;
+    border-radius:12px;
+    background:#fff0e5;
+    color:#e95720;
+    font-size:23px;
+    font-weight:bold;
+}
+
+.add-btn:hover{
+    background:#e95720;
+    color:white;
+}
+
+/* =========================
+   ABOUT
+========================= */
+
+.about{
+    background:#29201b;
+    color:white;
+    border-radius:25px;
+    padding:40px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:30px;
+}
+
+.about p{
+    color:#ddd;
+    line-height:1.7;
+    margin-top:12px;
+}
+
+.feature{
+    background:#ffffff12;
+    padding:17px;
+    border-radius:12px;
+    margin-bottom:10px;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer{
+    margin-top:50px;
+    background:#29201b;
+    color:white;
+    text-align:center;
+    padding:35px;
+}
+
+/* =========================
+   MODAL
+========================= */
+
+.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.65);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    z-index:500;
+}
+
+.modal.show{
+    display:flex;
+}
+
+.modal-box{
+    background:white;
+    width:min(520px,100%);
+    max-height:92vh;
+    overflow:auto;
+    border-radius:22px;
+    padding:25px;
+    animation:pop .2s ease;
+}
+
+.modal-wide{
+    width:min(900px,100%);
+}
+
+.modal-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:18px;
+}
+
+.close{
+    width:35px;
+    height:35px;
+    border-radius:50%;
+    background:#eee;
+    font-size:20px;
+}
+
+.form{
+    display:grid;
+    gap:12px;
+}
+
+.form input,
+.form select,
+.form textarea{
+    width:100%;
+    padding:13px;
+    border:1px solid #eadfd6;
+    border-radius:11px;
+    outline:none;
+}
+
+.form textarea{
+    min-height:90px;
+}
+
+.switch{
+    text-align:center;
+    margin-top:15px;
+    color:#777;
+}
+
+.switch b{
+    color:#e95720;
+    cursor:pointer;
+}
+
+.error{
+    color:#c73535;
+    font-size:13px;
+}
+
+/* =========================
+   DASHBOARD
+========================= */
+
+.dashboard{
+    min-height:100vh;
+    background:#f7f7f7;
+}
+
+.dashboard-top{
+    background:#29201b;
+    color:white;
+    padding:18px 25px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:sticky;
+    top:0;
+    z-index:50;
+}
+
+.dashboard-body{
+    max-width:1250px;
+    margin:auto;
+    padding:25px;
+}
+
+.tabs{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    margin-bottom:20px;
+}
+
+.tab{
+    padding:11px 15px;
+    border-radius:11px;
+    background:white;
+    border:1px solid #eadfd6;
+    font-weight:bold;
+}
+
+.tab.active{
+    background:#e95720;
+    color:white;
+}
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+    margin-bottom:20px;
+}
+
+.stat{
+    background:white;
+    border:1px solid #eadfd6;
+    border-radius:16px;
+    padding:20px;
+}
+
+.stat small{
+    color:#777;
+}
+
+.stat h2{
+    margin-top:8px;
+}
+
+.panel{
+    background:white;
+    border:1px solid #eadfd6;
+    border-radius:18px;
+    padding:20px;
+    margin-bottom:20px;
+}
+
+.panel h2{
+    margin-bottom:17px;
+}
+
+/* =========================
+   CART
+========================= */
+
+.cart-row{
+    display:flex;
+    gap:12px;
+    align-items:center;
+    padding:12px 0;
+    border-bottom:1px solid #eee;
+}
+
+.cart-row img{
+    width:65px;
+    height:65px;
+    border-radius:10px;
+    object-fit:cover;
+}
+
+.grow{
+    flex:1;
+}
+
+.quantity{
+    display:flex;
+    align-items:center;
+    gap:7px;
+    margin-top:7px;
+}
+
+.quantity button{
+    width:27px;
+    height:27px;
+    border-radius:7px;
+    background:#eee;
+}
+
+/* =========================
+   TABLE
+========================= */
+
+.table-wrapper{
+    overflow:auto;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    min-width:700px;
+}
+
+th,
+td{
+    padding:13px;
+    text-align:left;
+    border-bottom:1px solid #eee;
+}
+
+.badge{
+    display:inline-block;
+    padding:6px 9px;
+    border-radius:15px;
+    font-size:11px;
+    font-weight:bold;
+    background:#fff0d0;
+    color:#966400;
+}
+
+.badge-green{
+    background:#e2f6ea;
+    color:#277b4c;
+}
+
+.badge-red{
+    background:#ffe3e3;
+    color:#b32e2e;
+}
+
+/* =========================
+   ADMIN PRODUCTS
+========================= */
+
+.admin-products{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+}
+
+.admin-card{
+    border:1px solid #eadfd6;
+    border-radius:15px;
+    padding:12px;
+}
+
+.admin-card img{
+    width:100%;
+    height:150px;
+    object-fit:cover;
+    border-radius:10px;
+}
+
+.admin-actions{
+    display:flex;
+    gap:5px;
+    margin-top:10px;
+}
+
+.admin-actions .btn{
+    padding:8px 10px;
+    font-size:12px;
+}
+
+/* =========================
+   PROFILE
+========================= */
+
+.profile-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px;
+}
+
+.empty{
+    text-align:center;
+    padding:40px;
+    color:#777;
+}
+
+.toast{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    background:#29201b;
+    color:white;
+    padding:14px 20px;
+    border-radius:12px;
+    z-index:9999;
+}
+
+@keyframes pop{
+    from{
+        opacity:0;
+        transform:scale(.95);
+    }
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:900px){
+
+    .product-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .stats{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .admin-products{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .about{
+        grid-template-columns:1fr;
+    }
+
+}
+
+@media(max-width:600px){
+
+    .nav-links{
+        display:none;
+    }
+
+    .hero-content{
+        padding:30px;
+    }
+
+    .hero-content h1{
+        font-size:48px;
+    }
+
+    .product-grid,
+    .stats,
+    .admin-products,
+    .profile-grid{
+        grid-template-columns:1fr;
+    }
+
+    .dashboard-body{
+        padding:15px;
+    }
+
+}
+</style>
+</head>
+
+<body>
+
+<!-- =====================================================
+     PUBLIC LANDING PAGE
+===================================================== -->
+
+<header id="mainHeader">
+
+<nav class="nav">
+
+<div class="logo">
+🍢 <span>Street</span>Bites PH
+</div>
+
+<div class="nav-links">
+<a href="#home">Home</a>
+<a href="#foods">Foods</a>
+<a href="#about">About</a>
+</div>
+
+<div class="actions">
+
+<button class="btn light"
+onclick="openUserLogin()">
+User Login
+</button>
+
+<button class="btn dark"
+onclick="openAdminLogin()">
+Admin
+</button>
+
+</div>
+
+</nav>
+
+</header>
+
+
+<main id="landingPage">
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+<div class="hero-box">
+
+<div class="hero-content">
+
+<span class="pill">
+🇵🇭 LOCAL FILIPINO STREET FOOD
+</span>
+
+<h1>
+Real Food.<br>
+Real Kanto.
+</h1>
+
+<p>
+Discover your favorite Filipino street foods
+from local sellers. Browse the available foods
+and create an account to place your order.
+</p>
+
+<button class="btn orange"
+onclick="document.getElementById('foods').scrollIntoView({behavior:'smooth'})">
+
+View Available Foods →
+
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- PRODUCTS -->
+
+<section class="section" id="foods">
+
+<div class="section-title">
+
+<h2>
+Available Street Foods
+</h2>
+
+<p class="muted">
+View available local street foods. Login is required to order.
+</p>
+
+</div>
+
+
+<div class="toolbar">
+
+<input
+class="search"
+id="publicSearch"
+placeholder="Search fishball, isaw, BBQ..."
+oninput="renderPublicProducts()"
+>
+
+<div
+class="categories"
+id="categories">
+</div>
+
+</div>
+
+
+<div
+class="product-grid"
+id="publicProducts">
+</div>
+
+</section>
+
+
+<!-- ABOUT -->
+
+<section class="section" id="about">
+
+<div class="about">
+
+<div>
+
+<h2>
+About StreetBites PH
+</h2>
+
+<p>
+StreetBites PH is a simple local street-food
+e-commerce prototype designed to connect
+customers with local street-food sellers.
+</p>
+
+</div>
+
+<div>
+
+<div class="feature">
+📍 Customer Location Number
+</div>
+
+<div class="feature">
+🛒 Online Ordering
+</div>
+
+<div class="feature">
+⚙️ Admin Product Management
+</div>
+
+<div class="feature">
+📦 Order Status Tracking
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+</main>
+
+
+<footer id="mainFooter">
+
+<b>
+🍢 StreetBites PH
+</b>
+
+<p>
+Authentic local street-food marketplace.
+</p>
+
+</footer>
+
+
+<!-- =====================================================
+     USER LOGIN / REGISTER MODAL
+===================================================== -->
+
+<div
+class="modal"
+id="userAuthModal">
+
+<div class="modal-box">
+
+<div class="modal-header">
+
+<h2 id="authTitle">
+User Login
+</h2>
+
+<button
+class="close"
+onclick="closeModal('userAuthModal')">
+×
+</button>
+
+</div>
+
+
+<!-- LOGIN -->
+
+<div id="loginForm">
+
+<form
+class="form"
+onsubmit="loginUser(event)">
+
+<input
+id="loginUsername"
+placeholder="Username"
+required
+>
+
+<input
+id="loginPassword"
+type="password"
+placeholder="Password"
+required
+>
+
+<div
+class="error"
+id="loginError">
+</div>
+
+<button
+class="btn orange">
+Login
+</button>
+
+</form>
+
+<div class="switch">
+
+Don't have an account?
+
+<b onclick="showRegister()">
+Create Account
+</b>
+
+</div>
+
+</div>
+
+
+<!-- REGISTER -->
+
+<div
+id="registerForm"
+class="hidden">
+
+<form
+class="form"
+onsubmit="registerUser(event)">
+
+<input
+id="registerName"
+placeholder="Full Name"
+required
+>
+
+<input
+id="registerUsername"
+placeholder="Username"
+required
+>
+
+<input
+id="registerPassword"
+type="password"
+placeholder="Password"
+required
+>
+
+<input
+id="registerPhone"
+placeholder="Contact Number"
+required
+>
+
+<input
+id="registerLocation"
+placeholder="Address / Location"
+required
+>
+
+<div
+class="error"
+id="registerError">
+</div>
+
+<button
+class="btn orange">
+Create Account
+</button>
+
+</form>
+
+<div class="switch">
+
+Already have an account?
+
+<b onclick="showLogin()">
+Login
+</b>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- =====================================================
+     ADMIN LOGIN
+===================================================== -->
+
+<div
+class="modal"
+id="adminLoginModal">
+
+<div class="modal-box">
+
+<div class="modal-header">
+
+<h2>
+Admin Login
+</h2>
+
+<button
+class="close"
+onclick="closeModal('adminLoginModal')">
+×
+</button>
+
+</div>
+
+<form
+class="form"
+onsubmit="adminLogin(event)">
+
+<input
+id="adminUsername"
+placeholder="Admin Username"
+required
+>
+
+<input
+id="adminPassword"
+type="password"
+placeholder="Admin Password"
+required
+>
+
+<div
+class="error"
+id="adminError">
+</div>
+
+<button
+class="btn dark">
+Login as Admin
+</button>
+
+</form>
+
+<p
+class="muted"
+style="margin-top:15px;font-size:13px">
+
+Demo Admin:
+
+<b>
+admin
+</b>
+
+/
+
+<b>
+admin123
+</b>
+
+</p>
+
+</div>
+
+</div>
+
+
+<!-- =====================================================
+     USER DASHBOARD
+===================================================== -->
+
+<div
+class="dashboard hidden"
+id="userDashboard">
+
+<div class="dashboard-top">
+
+<b>
+🍢 StreetBites PH — Customer
+</b>
+
+<div class="actions">
+
+<span id="welcomeUser">
+</span>
+
+<button
+class="btn light"
+onclick="logout()">
+Logout
+</button>
+
+</div>
+
+</div>
+
+
+<div class="dashboard-body">
+
+<div class="tabs">
+
+<button
+class="tab active"
+onclick="showUserTab('shop',this)">
+🍢 Shop
+</button>
+
+<button
+class="tab"
+onclick="showUserTab('cart',this)">
+🛒 Cart
+<span id="cartCount">
+0
+</span>
+</button>
+
+<button
+class="tab"
+onclick="showUserTab('orders',this)">
+📦 My Orders
+</button>
+
+<button
+class="tab"
+onclick="showUserTab('profile',this)">
+👤 Profile
+</button>
+
+</div>
+
+
+<!-- SHOP -->
+
+<div id="userShop">
+
+<div class="stats">
+
+<div class="stat">
+
+<small>
+Customer Number
+</small>
+
+<h2 id="customerNumber">
+</h2>
+
+</div>
+
+
+<div class="stat">
+
+<small>
+Location Number
+</small>
+
+<h2 id="locationNumber">
+</h2>
+
+</div>
+
+
+<div class="stat">
+
+<small>
+Cart Items
+</small>
+
+<h2 id="dashboardCart">
+</h2>
+
+</div>
+
+
+<div class="stat">
+
+<small>
+My Orders
+</small>
+
+<h2 id="dashboardOrders">
+</h2>
+
+</div>
+
+</div>
+
+
+<div class="panel">
+
+<h2>
+Available Foods
+</h2>
+
+<div
+class="product-grid"
+id="userProducts">
+</div>
+
+</div>
+
+</div>
+
+
+<!-- CART -->
+
+<div
+id="userCart"
+class="hidden">
+
+<div class="panel">
+
+<h2>
+My Cart
+</h2>
+
+<div id="cartItems">
+</div>
+
+<div id="cartTotal">
+</div>
+
+<button
+class="btn orange"
+onclick="openCheckout()">
+
+Checkout
+
+</button>
+
+</div>
+
+</div>
+
+
+<!-- ORDERS -->
+
+<div
+id="userOrders"
+class="hidden">
+
+<div class="panel">
+
+<h2>
+My Orders
+</h2>
+
+<div class="table-wrapper">
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>
+Order
+</th>
+
+<th>
+Items
+</th>
+
+<th>
+Total
+</th>
+
+<th>
+Location
+</th>
+
+<th>
+Status
+</th>
+
+</tr>
+
+</thead>
+
+<tbody
+id="myOrders">
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- PROFILE -->
+
+<div
+id="userProfile"
+class="hidden">
+
+<div class="panel">
+
+<h2>
+My Profile
+</h2>
+
+<div
+class="profile-grid"
+id="profileInfo">
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- =====================================================
+     CHECKOUT
+===================================================== -->
+
+<div
+class="modal"
+id="checkoutModal">
+
+<div class="modal-box">
+
+<div class="modal-header">
+
+<h2>
+Checkout
+</h2>
+
+<button
+class="close"
+onclick="closeModal('checkoutModal')">
+×
+</button>
+
+</div>
+
+<form
+class="form"
+onsubmit="placeOrder(event)">
+
+<input
+id="checkoutName"
+readonly
+>
+
+<input
+id="checkoutCustomer"
+readonly
+>
+
+<input
+id="checkoutLocation"
+readonly
+>
+
+<input
+id="checkoutPhone"
+readonly
+>
+
+<select
+id="paymentMethod"
+required>
+
+<option value="">
+Select Payment Method
+</option>
+
+<option>
+Cash on Delivery
+</option>
+
+<option>
+GCash
+</option>
+
+<option>
+Bank Transfer
+</option>
+
+</select>
+
+<textarea
+id="orderNote"
+placeholder="Order note (optional)">
+</textarea>
+
+<h3 id="checkoutTotal">
+</h3>
+
+<button
+class="btn orange">
+Place Order
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+
+<!-- =====================================================
+     ADMIN DASHBOARD
+===================================================== -->
+
+<div
+class="dashboard hidden"
+id="adminDashboard">
+
+<div class="dashboard-top">
+
+<b>
+⚙️ StreetBites PH — Admin
+</b>
+
+<button
+class="btn light"
+onclick="logout()">
+Logout
+</button>
+
+</div>
+
+
+<div class="dashboard-body">
+
+<div class="stats">
+
+<div class="stat">
+
+<small>
+Total Products
+</small>
+
+<h2 id="adminProductsCount">
+0
+</h2>
+
+</div>
+
+<div class="stat">
+
+<small>
+Available Products
+</small>
+
+<h2 id="adminAvailable">
+0
+</h2>
+
+</div>
+
+<div class="stat">
+
+<small>
+Total Orders
+</small>
+
+<h2 id="adminOrdersCount">
+0
+</h2>
+
+</div>
+
+<div class="stat">
+
+<small>
+Total Sales
+</small>
+
+<h2 id="adminSales">
+₱0
+</h2>
+
+</div>
+
+</div>
+
+
+<div class="tabs">
+
+<button
+class="tab active"
+onclick="showAdminTab('products',this)">
+🍢 Products
+</button>
+
+<button
+class="tab"
+onclick="showAdminTab('orders',this)">
+📦 Orders
+</button>
+
+</div>
+
+
+<!-- ADMIN PRODUCTS -->
+
+<div
+class="panel"
+id="adminProductsPanel">
+
+<div style="
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:18px;
+">
+
+<h2>
+Manage Products
+</h2>
+
+<button
+class="btn orange"
+onclick="openProductForm()">
++ Add Food
+</button>
+
+</div>
+
+<div
+class="admin-products"
+id="adminProductList">
+</div>
+
+</div>
+
+
+<!-- ADMIN ORDERS -->
+
+<div
+class="panel hidden"
+id="adminOrdersPanel">
+
+<h2>
+Manage Orders
+</h2>
+
+<div class="table-wrapper">
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>
+Order
+</th>
+
+<th>
+Customer
+</th>
+
+<th>
+Location
+</th>
+
+<th>
+Items
+</th>
+
+<th>
+Total
+</th>
+
+<th>
+Status
+</th>
+
+</tr>
+
+</thead>
+
+<tbody
+id="adminOrderList">
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- =====================================================
+     PRODUCT FORM
+===================================================== -->
+
+<div
+class="modal"
+id="productModal">
+
+<div class="modal-box">
+
+<div class="modal-header">
+
+<h2 id="productFormTitle">
+Add Food
+</h2>
+
+<button
+class="close"
+onclick="closeModal('productModal')">
+×
+</button>
+
+</div>
+
+<form
+class="form"
+onsubmit="saveProduct(event)">
+
+<input
+type="hidden"
+id="editProductId"
+>
+
+<input
+id="productName"
+placeholder="Food Name"
+required
+>
+
+<input
+id="productPrice"
+type="number"
+min="1"
+placeholder="Price"
+required
+>
+
+<select
+id="productCategory"
+required>
+
+<option value="">
+Select Category
+</option>
+
+<option value="savory">
+Savory
+</option>
+
+<option value="grilled">
+Grilled
+</option>
+
+<option value="fried">
+Fried
+</option>
+
+<option value="sweet">
+Sweet
+</option>
+
+</select>
+
+<input
+id="productImage"
+placeholder="Image URL"
+required
+>
+
+<textarea
+id="productDescription"
+placeholder="Food Description"
+required>
+</textarea>
+
+<select
+id="productAvailable">
+
+<option value="true">
+Available
+</option>
+
+<option value="false">
+Unavailable
+</option>
+
+</select>
+
+<button
+class="btn orange">
+Save Product
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+
+<script>
+
+/* =====================================================
+   DEFAULT PRODUCTS
+===================================================== */
+
+const defaultProducts=[
+
+{
+id:1,
+name:"Fishball",
+price:20,
+category:"savory",
+image:"https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=800&q=85",
+description:"Classic Filipino fish balls served with sweet, spicy, or vinegar sauce.",
+available:true
+},
+
+{
+id:2,
+name:"Kwek-Kwek",
+price:35,
+category:"fried",
+image:"https://images.unsplash.com/photo-1563379091339-03246963d96c?auto=format&fit=crop&w=800&q=85",
+description:"Crispy battered quail eggs served with Filipino street-food sauce.",
+available:true
+},
+
+{
+id:3,
+name:"Chicken Isaw",
+price:45,
+category:"grilled",
+image:"https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=800&q=85",
+description:"Charcoal-grilled chicken isaw, a popular Filipino street food.",
+available:true
+},
+
+{
+id:4,
+name:"Pork BBQ",
+price:65,
+category:"grilled",
+image:"https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=85",
+description:"Sweet and savory Filipino-style pork barbecue.",
+available:true
+},
+
+{
+id:5,
+name:"Calamares",
+price:55,
+category:"fried",
+image:"https://images.unsplash.com/photo-1601050690117-94f5f6fa8bd7?auto=format&fit=crop&w=800&q=85",
+description:"Crispy battered squid rings with dipping sauce.",
+available:true
+},
+
+{
+id:6,
+name:"Banana Cue",
+price:30,
+category:"sweet",
+image:"https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=800&q=85",
+description:"Saba bananas coated with caramelized brown sugar.",
+available:true
+},
+
+{
+id:7,
+name:"Turon",
+price:30,
+category:"sweet",
+image:"https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=800&q=85",
+description:"Crispy fried wrapper filled with saba banana.",
+available:true
+},
+
+{
+id:8,
+name:"Siomai",
+price:40,
+category:"savory",
+image:"https://images.unsplash.com/photo-1496116218417-1a781b1c416c?auto=format&fit=crop&w=800&q=85",
+description:"Steamed dumplings with soy sauce and chili garlic.",
+available:true
+},
+
+{
+id:9,
+name:"Tokneneng",
+price:35,
+category:"fried",
+image:"https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?auto=format&fit=crop&w=800&q=85",
+description:"Deep-fried battered chicken eggs.",
+available:true
+},
+
+{
+id:10,
+name:"Chicken BBQ",
+price:60,
+category:"grilled",
+image:"https://images.unsplash.com/photo-1532550907401-a500c9a57435?auto=format&fit=crop&w=800&q=85",
+description:"Marinated chicken barbecue grilled over charcoal.",
+available:true
+}
+
+];
+
+
+/* =====================================================
+   LOCAL STORAGE
+===================================================== */
+
+let products=
+JSON.parse(localStorage.getItem("street_products"))
+||defaultProducts;
+
+let users=
+JSON.parse(localStorage.getItem("street_users"))
+||[];
+
+let orders=
+JSON.parse(localStorage.getItem("street_orders"))
+||[];
+
+let cart=
+JSON.parse(localStorage.getItem("street_cart"))
+||[];
+
+let currentUser=
+JSON.parse(localStorage.getItem("street_current_user"))
+||null;
+
+let selectedCategory="all";
+
+
+function saveData(){
+
+localStorage.setItem(
+"street_products",
+JSON.stringify(products)
+);
+
+localStorage.setItem(
+"street_users",
+JSON.stringify(users)
+);
+
+localStorage.setItem(
+"street_orders",
+JSON.stringify(orders)
+);
+
+localStorage.setItem(
+"street_cart",
+JSON.stringify(cart)
+);
+
+}
+
+
+/* =====================================================
+   HELPERS
+===================================================== */
+
+function money(amount){
+
+return "₱"+Number(amount)
+.toLocaleString("en-PH");
+
+}
+
+
+function closeModal(id){
+
+document.getElementById(id)
+.classList.remove("show");
+
+}
+
+
+function openModal(id){
+
+document.getElementById(id)
+.classList.add("show");
+
+}
+
+
+function toast(message){
+
+const div=document.createElement("div");
+
+div.className="toast";
+
+div.innerHTML="✓ "+message;
+
+document.body.appendChild(div);
+
+setTimeout(()=>{
+div.remove();
+},2200);
+
+}
+
+
+/* =====================================================
+   PUBLIC PRODUCTS
+===================================================== */
+
+function renderCategories(){
+
+const categories=[
+"all",
+"savory",
+"grilled",
+"fried",
+"sweet"
+];
+
+document.getElementById("categories")
+.innerHTML=
+
+categories.map(category=>`
+
+<button
+class="category ${
+selectedCategory===category
+?"active":""
+}"
+onclick="setCategory('${category}')">
+
+${category.charAt(0).toUpperCase()+category.slice(1)}
+
+</button>
+
+`).join("");
+
+}
+
+
+function setCategory(category){
+
+selectedCategory=category;
+
+renderPublicProducts();
+
+}
+
+
+function createProductCard(product,ordering=false){
+
+return `
+
+<div class="product-card">
+
+<div class="product-image">
+
+<img
+src="${product.image}"
+alt="${product.name}"
+>
+
+<span
+class="status ${
+product.available
+?"available":"unavailable"
+}">
+
+${product.available
+?"● Available"
+:"● Unavailable"}
+
+</span>
+
+</div>
+
+<div class="product-info">
+
+<h3>
+${product.name}
+</h3>
+
+<p class="description">
+${product.description}
+</p>
+
+<div class="price-row">
+
+<span class="price">
+${money(product.price)}
+</span>
+
+${
+ordering && product.available
+
+?
+
+`<button
+class="add-btn"
+onclick="addToCart(${product.id})">
++
+</button>`
+
+:
+
+`<button
+class="btn light"
+onclick="openUserLogin()">
+Login to Order
+</button>`
+
+}
+
+</div>
+
+</div>
+
+</div>
+
+`;
+
+}
+
+
+function renderPublicProducts(){
+
+renderCategories();
+
+const search=
+document.getElementById("publicSearch")
+.value.toLowerCase();
+
+const filtered=
+products.filter(product=>{
+
+const matchCategory=
+selectedCategory==="all"
+||
+product.category===selectedCategory;
+
+const matchSearch=
+product.name
+.toLowerCase()
+.includes(search);
+
+return matchCategory && matchSearch;
+
+});
+
+document.getElementById("publicProducts")
+.innerHTML=
+
+filtered.length
+
+?
+
+filtered
+.map(product=>createProductCard(product))
+.join("")
+
+:
+
+`<div class="empty" style="grid-column:1/-1">
+No food found.
+</div>`;
+
+}
+
+
+/* =====================================================
+   USER LOGIN
+===================================================== */
+
+function openUserLogin(){
+
+openModal("userAuthModal");
+
+showLogin();
+
+}
+
+
+function showLogin(){
+
+document.getElementById("loginForm")
+.classList.remove("hidden");
+
+document.getElementById("registerForm")
+.classList.add("hidden");
+
+document.getElementById("authTitle")
+.textContent="User Login";
+
+}
+
+
+function showRegister(){
+
+document.getElementById("loginForm")
+.classList.add("hidden");
+
+document.getElementById("registerForm")
+.classList.remove("hidden");
+
+document.getElementById("authTitle")
+.textContent="Create Customer Account";
+
+}
+
+
+/* =====================================================
+   USER REGISTRATION
+===================================================== */
+
+function registerUser(event){
+
+event.preventDefault();
+
+const name=
+document.getElementById("registerName")
+.value.trim();
+
+const username=
+document.getElementById("registerUsername")
+.value.trim();
+
+const password=
+document.getElementById("registerPassword")
+.value;
+
+const phone=
+document.getElementById("registerPhone")
+.value.trim();
+
+const location=
+document.getElementById("registerLocation")
+.value.trim();
+
+
+if(
+users.some(
+user=>user.username===username
+)
+){
+
+document.getElementById("registerError")
+.textContent=
+"Username already exists.";
+
+return;
+
+}
+
+
+const number=
+String(users.length+1)
+.padStart(4,"0");
+
+
+const user={
+
+id:Date.now(),
+
+customerNumber:
+"CUS-"+number,
+
+locationNumber:
+"LOC-"+number,
+
+name,
+
+username,
+
+password,
+
+phone,
+
+location
+
+};
+
+
+users.push(user);
+
+currentUser=user;
+
+localStorage.setItem(
+"street_current_user",
+JSON.stringify(user)
+);
+
+saveData();
+
+closeModal("userAuthModal");
+
+openUserDashboard();
+
+toast("Account created successfully!");
+
+}
+
+
+/* =====================================================
+   USER LOGIN
+===================================================== */
+
+function loginUser(event){
+
+event.preventDefault();
+
+const username=
+document.getElementById("loginUsername")
+.value.trim();
+
+const password=
+document.getElementById("loginPassword")
+.value;
+
+
+const user=
+users.find(
+u=>
+u.username===username
+&&
+u.password===password
+);
+
+
+if(!user){
+
+document.getElementById("loginError")
+.textContent=
+"Invalid username or password.";
+
+return;
+
+}
+
+
+currentUser=user;
+
+localStorage.setItem(
+"street_current_user",
+JSON.stringify(user)
+);
+
+closeModal("userAuthModal");
+
+openUserDashboard();
+
+}
+
+
+/* =====================================================
+   USER DASHBOARD
+===================================================== */
+
+function openUserDashboard(){
+
+document.getElementById("mainHeader")
+.classList.add("hidden");
+
+document.getElementById("mainFooter")
+.classList.add("hidden");
+
+document.getElementById("landingPage")
+.classList.add("hidden");
+
+document.getElementById("userDashboard")
+.classList.remove("hidden");
+
+document.getElementById("adminDashboard")
+.classList.add("hidden");
+
+document.getElementById("welcomeUser")
+textContent=
+"Hi, "+currentUser.name;
+
+refreshUserDashboard();
+
+}
+
+
+function showUserTab(tab,button){
+
+document
+.querySelectorAll("#userDashboard .tab")
+.forEach(btn=>
+btn.classList.remove("active")
+);
+
+button.classList.add("active");
+
+
+document.getElementById("userShop")
+.classList.add("hidden");
+
+document.getElementById("userCart")
+.classList.add("hidden");
+
+document.getElementById("userOrders")
+.classList.add("hidden");
+
+document.getElementById("userProfile")
+.classList.add("hidden");
+
+
+document.getElementById(
+"user"+
+tab.charAt(0).toUpperCase()
++tab.slice(1)
+)
+.classList.remove("hidden");
+
+refreshUserDashboard();
+
+}
+
+
+function refreshUserDashboard(){
+
+document.getElementById("customerNumber")
+.textContent=
+currentUser.customerNumber;
+
+document.getElementById("locationNumber")
+.textContent=
+currentUser.locationNumber;
+
+document.getElementById("dashboardCart")
+.textContent=
+cart.reduce(
+(total,item)=>total+item.quantity,
+0
+);
+
+document.getElementById("dashboardOrders")
+.textContent=
+orders.filter(
+order=>
+order.customerNumber
+===
+currentUser.customerNumber
+).length;
+
+document.getElementById("cartCount")
+.textContent=
+cart.reduce(
+(total,item)=>total+item.quantity,
+0
+);
+
+
+document.getElementById("userProducts")
+.innerHTML=
+
+products
+.filter(product=>product.available)
+.map(product=>
+createProductCard(product,true)
+)
+.join("");
+
+
+renderCart();
+
+renderOrders();
+
+renderProfile();
+
+}
+
+
+/* =====================================================
+   CART
+===================================================== */
+
+function addToCart(id){
+
+const product=
+products.find(
+product=>product.id===id
+);
+
+if(!product || !product.available)
+return;
+
+
+const existing=
+cart.find(
+item=>item.id===id
+);
+
+
+if(existing){
+
+existing.quantity++;
+
+}else{
+
+cart.push({
+id,
+quantity:1
+});
+
+}
+
+
+saveData();
+
+refreshUserDashboard();
+
+toast(
+product.name+
+" added to cart"
+);
+
+}
+
+
+function changeQuantity(id,change){
+
+const item=
+cart.find(
+item=>item.id===id
+);
+
+if(!item)
+return;
+
+
+item.quantity+=change;
+
+
+if(item.quantity<=0){
+
+cart=
+cart.filter(
+item=>item.id!==id
+);
+
+}
+
+
+saveData();
+
+refreshUserDashboard();
+
+}
+
+
+function removeFromCart(id){
+
+cart=
+cart.filter(
+item=>item.id!==id
+);
+
+saveData();
+
+refreshUserDashboard();
+
+}
+
+
+function renderCart(){
+
+const container=
+document.getElementById("cartItems");
+
+if(!cart.length){
+
+container.innerHTML=
+`<div class="empty">
+Your cart is empty.
+</div>`;
+
+document.getElementById("cartTotal")
+.innerHTML="";
+
+return;
+
+}
+
+
+let total=0;
+
+
+container.innerHTML=
+
+cart.map(item=>{
+
+const product=
+products.find(
+product=>product.id===item.id
+);
+
+if(!product)
+return"";
+
+
+const subtotal=
+product.price*
+item.quantity;
+
+total+=subtotal;
+
+
+return `
+
+<div class="cart-row">
+
+<img
+src="${product.image}"
+>
+
+<div class="grow">
+
+<b>
+${product.name}
+</b>
+
+<div>
+${money(product.price)}
+</div>
+
+<div class="quantity">
+
+<button
+onclick="changeQuantity(${product.id},-1)">
+−
+</button>
+
+<span>
+${item.quantity}
+</span>
+
+<button
+onclick="changeQuantity(${product.id},1)">
++
+</button>
+
+<button
+class="btn danger"
+onclick="removeFromCart(${product.id})">
+
+Remove
+
+</button>
+
+</div>
+
+</div>
+
+<strong>
+${money(subtotal)}
+</strong>
+
+</div>
+
+`;
+
+}).join("");
+
+
+document.getElementById("cartTotal")
+.innerHTML=
+
+`
+
+<div style="
+display:flex;
+justify-content:space-between;
+padding:20px 0;
+font-size:22px;
+font-weight:bold;
+">
+
+<span>
+Total
+</span>
+
+<span class="price">
+${money(total)}
+</span>
+
+</div>
+
+`;
+
+}
+
+
+/* =====================================================
+   CHECKOUT
+===================================================== */
+
+function openCheckout(){
+
+if(!cart.length){
+
+alert("Your cart is empty.");
+
+return;
+
+}
+
+
+document.getElementById("checkoutName")
+.value=currentUser.name;
+
+document.getElementById("checkoutCustomer")
+.value=currentUser.customerNumber;
+
+document.getElementById("checkoutLocation")
+.value=currentUser.locationNumber;
+
+document.getElementById("checkoutPhone")
+.value=currentUser.phone;
+
+
+const total=
+cart.reduce(
+(sum,item)=>{
+
+const product=
+products.find(
+product=>product.id===item.id
+);
+
+return sum+
+(product?
+product.price*item.quantity:
+0);
+
+},0);
+
+
+document.getElementById("checkoutTotal")
+.innerHTML=
+"Total: <span class='price'>"+
+money(total)+
+"</span>";
+
+
+openModal("checkoutModal");
+
+}
+
+
+/* =====================================================
+   PLACE ORDER
+===================================================== */
+
+function placeOrder(event){
+
+event.preventDefault();
+
+
+const items=
+cart.map(item=>{
+
+const product=
+products.find(
+product=>product.id===item.id
+);
+
+return {
+
+id:product.id,
+
+name:product.name,
+
+price:product.price,
+
+quantity:item.quantity
+
+};
+
+});
+
+
+const total=
+items.reduce(
+(sum,item)=>
+sum+
+item.price*item.quantity,
+0
+);
+
+
+const order={
+
+id:
+"SB-"+
+Math.floor(
+10000+
+Math.random()*90000
+),
+
+customerNumber:
+currentUser.customerNumber,
+
+customer:
+currentUser.name,
+
+locationNumber:
+currentUser.locationNumber,
+
+location:
+currentUser.location,
+
+phone:
+currentUser.phone,
+
+payment:
+document.getElementById(
+"paymentMethod"
+).value,
+
+note:
+document.getElementById(
+"orderNote"
+).value,
+
+items,
+
+total,
+
+status:"Pending",
+
+date:
+new Date().toLocaleString()
+
+};
+
+
+orders.push(order);
+
+cart=[];
+
+saveData();
+
+closeModal("checkoutModal");
+
+refreshUserDashboard();
+
+toast(
+"Order placed: "+order.id
+);
+
+}
+
+
+/* =====================================================
+   ORDERS
+===================================================== */
+
+function renderOrders(){
+
+const mine=
+orders
+.filter(
+order=>
+order.customerNumber
+===
+currentUser.customerNumber
+)
+.reverse();
+
+
+document.getElementById("myOrders")
+.innerHTML=
+
+mine.length
+
+?
+
+mine.map(order=>`
+
+<tr>
+
+<td>
+
+<b>
+${order.id}
+</b>
+
+<br>
+
+<small>
+${order.date}
+</small>
+
+</td>
+
+<td>
+
+${order.items
+.map(
+item=>
+`${item.name} ×${item.quantity}`
+)
+.join("<br>")}
+
+</td>
+
+<td>
+${money(order.total)}
+</td>
+
+<td>
+
+${order.locationNumber}
+
+<br>
+
+<small>
+${order.location}
+</small>
+
+</td>
+
+<td>
+
+<span class="badge">
+
+${order.status}
+
+</span>
+
+</td>
+
+</tr>
+
+`).join("")
+
+:
+
+`<tr>
+
+<td
+colspan="5"
+class="empty">
+
+No orders yet.
+
+</td>
+
+</tr>`;
+
+}
+
+
+/* =====================================================
+   PROFILE
+===================================================== */
+
+function renderProfile(){
+
+document.getElementById("profileInfo")
+.innerHTML=
+
+`
+
+<div>
+
+<b>
+Full Name
+</b>
+
+<p>
+${currentUser.name}
+</p>
+
+</div>
+
+
+<div>
+
+<b>
+Username
+</b>
+
+<p>
+${currentUser.username}
+</p>
+
+</div>
+
+
+<div>
+
+<b>
+Customer Number
+</b>
+
+<p>
+${currentUser.customerNumber}
+</p>
+
+</div>
+
+
+<div>
+
+<b>
+Location Number
+</b>
+
+<p>
+${currentUser.locationNumber}
+</p>
+
+</div>
+
+
+<div>
+
+<b>
+Contact Number
+</b>
+
+<p>
+${currentUser.phone}
+</p>
+
+</div>
+
+
+<div>
+
+<b>
+Location
+</b>
+
+<p>
+${currentUser.location}
+</p>
+
+</div>
+
+`;
+
+}
+
+
+/* =====================================================
+   ADMIN LOGIN
+===================================================== */
+
+function openAdminLogin(){
+
+openModal("adminLoginModal");
+
+}
+
+
+function adminLogin(event){
+
+event.preventDefault();
+
+
+const username=
+document.getElementById("adminUsername")
+.value;
+
+const password=
+document.getElementById("adminPassword")
+.value;
+
+
+if(
+username==="admin"
+&&
+password==="admin123"
+){
+
+closeModal("adminLoginModal");
+
+document.getElementById("mainHeader")
+.classList.add("hidden");
+
+document.getElementById("mainFooter")
+.classList.add("hidden");
+
+document.getElementById("landingPage")
+.classList.add("hidden");
+
+document.getElementById("userDashboard")
+.classList.add("hidden");
+
+document.getElementById("adminDashboard")
+.classList.remove("hidden");
+
+loadAdmin();
+
+}else{
+
+document.getElementById("adminError")
+.textContent=
+"Invalid admin username or password.";
+
+}
+
+}
+
+
+/* =====================================================
+   ADMIN TABS
+===================================================== */
+
+function showAdminTab(tab,button){
+
+document
+.querySelectorAll("#adminDashboard .tab")
+.forEach(
+btn=>btn.classList.remove("active")
+);
+
+button.classList.add("active");
+
+
+document
+.getElementById("adminProductsPanel")
+.classList.toggle(
+"hidden",
+tab!=="products"
+);
+
+document
+.getElementById("adminOrdersPanel")
+.classList.toggle(
+"hidden",
+tab!=="orders"
+);
+
+loadAdmin();
+
+}
+
+
+/* =====================================================
+   ADMIN DASHBOARD
+===================================================== */
+
+function loadAdmin(){
+
+document.getElementById("adminProductsCount")
+.textContent=
+products.length;
+
+
+document.getElementById("adminAvailable")
+.textContent=
+products.filter(
+product=>product.available
+).length;
+
+
+document.getElementById("adminOrdersCount")
+.textContent=
+orders.length;
+
+
+const sales=
+orders
+.filter(
+order=>order.status!=="Cancelled"
+)
+.reduce(
+(total,order)=>
+total+order.total,
+0
+);
+
+
+document.getElementById("adminSales")
+.textContent=
+money(sales);
+
+
+renderAdminProducts();
+
+renderAdminOrders();
+
+}
+
+
+/* =====================================================
+   ADMIN PRODUCT LIST
+===================================================== */
+
+function renderAdminProducts(){
+
+document.getElementById("adminProductList")
+.innerHTML=
+
+products.map(product=>`
+
+<div class="admin-card">
+
+<img
+src="${product.image}"
+>
+
+<h3 style="margin-top:10px">
+${product.name}
+</h3>
+
+<p class="muted">
+${money(product.price)}
+·
+${product.category}
+</p>
+
+<p
+class="${product.available
+?"available"
+:"unavailable"}"
+style="font-weight:bold;font-size:12px">
+
+${product.available
+?"● Available"
+:"● Unavailable"}
+
+</p>
+
+
+<div class="admin-actions">
+
+<button
+class="btn light"
+onclick="editProduct(${product.id})">
+
+Edit
+
+</button>
+
+<button
+class="btn dark"
+onclick="toggleProduct(${product.id})">
+
+${product.available
+?"Hide"
+:"Show"}
+
+</button>
+
+<button
+class="btn danger"
+onclick="deleteProduct(${product.id})">
+
+Delete
+
+</button>
+
+</div>
+
+</div>
+
+`).join("");
+
+}
+
+
+/* =====================================================
+   ADD / EDIT PRODUCT
+===================================================== */
+
+function openProductForm(id=null){
+
+document.getElementById("editProductId")
+.value=id||"";
+
+
+if(id){
+
+const product=
+products.find(
+product=>product.id===id
+);
+
+
+document.getElementById(
+"productFormTitle"
+)
+.textContent=
+"Update Food";
+
+
+document.getElementById(
+"productName"
+).value=product.name;
+
+
+document.getElementById(
+"productPrice"
+).value=product.price;
+
+
+document.getElementById(
+"productCategory"
+).value=product.category;
+
+
+document.getElementById(
+"productImage"
+).value=product.image;
+
+
+document.getElementById(
+"productDescription"
+).value=
+product.description;
+
+
+document.getElementById(
+"productAvailable"
+).value=
+String(product.available);
+
+
+}else{
+
+document.getElementById(
+"productFormTitle"
+)
+.textContent=
+"Add Food";
+
+
+document.getElementById(
+"productName"
+).value="";
+
+
+document.getElementById(
+"productPrice"
+).value="";
+
+
+document.getElementById(
+"productCategory"
+).value="";
+
+
+document.getElementById(
+"productImage"
+).value="";
+
+
+document.getElementById(
+"productDescription"
+).value="";
+
+
+document.getElementById(
+"productAvailable"
+).value="true";
+
+}
+
+
+openModal("productModal");
+
+}
+
+
+function editProduct(id){
+
+openProductForm(id);
+
+}
+
+
+/* =====================================================
+   SAVE PRODUCT
+===================================================== */
+
+function saveProduct(event){
+
+event.preventDefault();
+
+
+const id=
+document.getElementById(
+"editProductId"
+).value;
+
+
+const data={
+
+name:
+document.getElementById(
+"productName"
+).value,
+
+price:
+Number(
+document.getElementById(
+"productPrice"
+).value
+),
+
+category:
+document.getElementById(
+"productCategory"
+).value,
+
+image:
+document.getElementById(
+"productImage"
+).value,
+
+description:
+document.getElementById(
+"productDescription"
+).value,
+
+available:
+document.getElementById(
+"productAvailable"
+).value==="true"
+
+};
+
+
+if(id){
+
+const product=
+products.find(
+product=>product.id==id
+);
+
+Object.assign(
+product,
+data
+);
+
+toast(
+"Product updated!"
+);
+
+}else{
+
+products.push({
+
+id:Date.now(),
+
+...data
+
+});
+
+toast(
+"Product added!"
+);
+
+}
+
+
+saveData();
+
+closeModal("productModal");
+
+renderPublicProducts();
+
+loadAdmin();
+
+}
+
+
+/* =====================================================
+   DELETE PRODUCT
+===================================================== */
+
+function deleteProduct(id){
+
+const product=
+products.find(
+product=>product.id===id
+);
+
+
+if(
+confirm(
+"Delete "+product.name+"?"
+)
+){
+
+products=
+products.filter(
+product=>product.id!==id
+);
+
+
+cart=
+cart.filter(
+item=>item.id!==id
+);
+
+
+saveData();
+
+renderPublicProducts();
+
+loadAdmin();
+
+toast(
+"Product deleted."
+);
+
+}
+
+}
+
+
+/* =====================================================
+   TOGGLE PRODUCT
+===================================================== */
+
+function toggleProduct(id){
+
+const product=
+products.find(
+product=>product.id===id
+);
+
+product.available=
+!product.available;
+
+saveData();
+
+renderPublicProducts();
+
+loadAdmin();
+
+}
+
+
+/* =====================================================
+   ADMIN ORDERS
+===================================================== */
+
+function renderAdminOrders(){
+
+document.getElementById(
+"adminOrderList"
+).innerHTML=
+
+orders.length
+
+?
+
+orders
+.slice()
+.reverse()
+.map(order=>`
+
+<tr>
+
+<td>
+
+<b>
+${order.id}
+</b>
+
+<br>
+
+<small>
+${order.date}
+</small>
+
+</td>
+
+
+<td>
+
+${order.customer}
+
+<br>
+
+<small>
+${order.customerNumber}
+</small>
+
+<br>
+
+<small>
+${order.phone}
+</small>
+
+</td>
+
+
+<td>
+
+${order.locationNumber}
+
+<br>
+
+<small>
+${order.location}
+</small>
+
+</td>
+
+
+<td>
+
+${order.items
+.map(
+item=>
+`${item.name} ×${item.quantity}`
+)
+.join("<br>")}
+
+</td>
+
+
+<td>
+${money(order.total)}
+</td>
+
+
+<td>
+
+<select
+onchange=
+"updateOrderStatus('${order.id}',this.value)"
+>
+
+<option
+${order.status==="Pending"
+?"selected":""}>
+Pending
+</option>
+
+<option
+${order.status==="Confirmed"
+?"selected":""}>
+Confirmed
+</option>
+
+<option
+${order.status==="Preparing"
+?"selected":""}>
+Preparing
+</option>
+
+<option
+${order.status==="Ready"
+?"selected":""}>
+Ready
+</option>
+
+<option
+${order.status==="Completed"
+?"selected":""}>
+Completed
+</option>
+
+<option
+${order.status==="Cancelled"
+?"selected":""}>
+Cancelled
+</option>
+
+</select>
+
+</td>
+
+</tr>
+
+`).join("")
+
+:
+
+`<tr>
+
+<td
+colspan="6"
+class="empty">
+
+No orders yet.
+
+</td>
+
+</tr>`;
+
+}
+
+
+/* =====================================================
+   UPDATE ORDER STATUS
+===================================================== */
+
+function updateOrderStatus(id,status){
+
+const order=
+orders.find(
+order=>order.id===id
+);
+
+
+if(order){
+
+order.status=status;
+
+saveData();
+
+loadAdmin();
+
+if(currentUser){
+
+refreshUserDashboard();
+
+}
+
+toast(
+"Order status updated."
+);
+
+}
+
+}
+
+
+/* =====================================================
+   LOGOUT
+===================================================== */
+
+function logout(){
+
+currentUser=null;
+
+localStorage.removeItem(
+"street_current_user"
+);
+
+cart=[];
+
+localStorage.setItem(
+"street_cart",
+"[]"
+);
+
+
+document.getElementById(
+"userDashboard"
+)
+.classList.add("hidden");
+
+
+document.getElementById(
+"adminDashboard"
+)
+.classList.add("hidden");
+
+
+document.getElementById(
+"landingPage"
+)
+.classList.remove("hidden");
+
+
+document.getElementById(
+"mainHeader"
+)
+.classList.remove("hidden");
+
+
+document.getElementById(
+"mainFooter"
+)
+.classList.remove("hidden");
+
+
+renderPublicProducts();
+
+toast(
+"Logged out successfully."
+);
+
+}
+
+
+/* =====================================================
+   INITIALIZE
+===================================================== */
+
+renderPublicProducts();
+
+
+if(currentUser){
+
+openUserDashboard();
+
+}
+
+</script>
+
+</body>
+</html>
